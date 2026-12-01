@@ -16,6 +16,22 @@
 # hostile_to_[TAG]
 # friendly_to_[TAG]
 
+# Broadly speaking, this is how it works
+# We measures the HOSTILITY of one country towards another.
+# If hostility is high enough ( h > 499), it gets a set_country_flag = hostile_to_[tag]
+# If hostility is low enough ( h < -249), it gets a set_country_flag = friendly_to_[tag]
+# If it is between, there is no flag (interpreted as neutrality)
+# At each interations, flags are cleared.
+# All countries check the same basic things: mutual opinion (from in-game diplo), ideology, previous instances (i.e., friends are more likely to remain friends) and diplomatic actions
+# Then, they check strategic considerations like focuses or particualr events
+
+# As a general rule, focuses about cooperation, pacifism or isolation should lower hostility
+# On the other hand, expansionism or unification of Japan should increase hostility
+
+# No all countries need to check every country, only the ones with specific AI strategies plans
+
+# Note for future developments: try keeping the values for each factor the same, so behavior is standardised
+
 # EASTERNS {
 
 SHO_choose_stategy_plan = {
@@ -207,8 +223,7 @@ KAN_choose_stategy_plan = {
 			clr_country_flag = hostile_to_SHO
 			clr_country_flag = friendly_to_SHO log = "[THIS.GetName] is neutral towards [SHO.GetName]"
 		}
-	}
-	
+
 	# choose stance on PRO
 			# check opinion (positive relations decrease hostility)
 		set_temp_variable = { hostility_PRO = opinion@PRO }
@@ -252,8 +267,7 @@ KAN_choose_stategy_plan = {
 			clr_country_flag = hostile_to_PRO
 			clr_country_flag = friendly_to_PRO log = "[THIS.GetName] is neutral towards [PRO.GetName]"
 		}
-	}
-	
+
 	# choose stance on CHU
 			# check opinion (positive relations decrease hostility)
 		set_temp_variable = { hostility_CHU = opinion@CHU }

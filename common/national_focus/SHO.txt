@@ -139,7 +139,10 @@
 				}
 			} else = { add_ideas = welfare_law_basic }
 			## AI STRATEGY
-			set_country_flag = initial_strategy_completed
+			if = {
+				limit = { has_country_flag = ai_path_autocratic }
+				set_country_flag = initial_strategy_completed
+			}
 		}
 	}
 	
@@ -484,10 +487,8 @@
 					clr_character_flag = dual_leader_second_title_regent
 				}
 			}
-			# add shoguness
+			# add shoguness	# TODO TO-DO TO DO
 			
-			## AI STRATEGY
-			set_country_flag = initial_strategy_completed
 		}
 	}
 	
@@ -715,6 +716,7 @@
 			hidden_trigger = {	# special AI strategy trigger
 				if = {
 					limit = { is_ai = yes }
+					country_exists = KAN
 					KAN = {
 						OR = {
 							has_completed_focus = KAN_befriend_komintern
@@ -850,6 +852,17 @@
 				has_opinion = {
 					target = SHO
 					value > 0
+				}
+			}
+			hidden_trigger = {	# special AI strategy trigger
+				if = {
+					limit = { is_ai = yes }
+					NOT = {
+						AND = {
+							country_exists = SHI
+							REI = { has_completed_focus = REI_matsuyama_pact }
+						}
+					}
 				}
 			}
 		}
@@ -1230,6 +1243,20 @@
 		available = {
 			is_subject = no
 			NOT = { is_ally_with = TOH }
+			hidden_trigger = {	# Special AI check
+				if = {
+					limit = { is_ai = yes }
+					OR = {
+						has_country_flag = hostile_to_TOH
+						NOT = {
+							has_country_flag = friendly_to_TOH
+							has_country_flag = hostile_to_KAN
+							has_country_flag = hostile_to_PRO
+						}
+					}
+					NOT = { any_enemy_country = { is_major = yes} }
+				}
+			}
 		}
 		
 		will_lead_to_war_with = TOH
@@ -1294,6 +1321,20 @@
 		available = {
 			is_subject = no
 			NOT = { is_ally_with = PRO }
+			hidden_trigger = {	# Special AI check
+				if = {
+					limit = { is_ai = yes }
+					OR = {
+						has_country_flag = hostile_to_PRO
+						NOT = {
+							has_country_flag = friendly_to_PRO
+							has_country_flag = hostile_to_KAN
+							has_country_flag = hostile_to_TOH
+						}
+					}
+					NOT = { any_enemy_country = { is_major = yes} }
+				}
+			}
 		}
 		
 		will_lead_to_war_with = PRO
@@ -1356,6 +1397,20 @@
 		available = {
 			is_subject = no
 			NOT = { is_ally_with = KAN }
+			hidden_trigger = {	# Special AI check
+				if = {
+					limit = { is_ai = yes }
+					OR = {
+						has_country_flag = hostile_to_KAN
+						NOT = {
+							has_country_flag = friendly_to_KAN
+							has_country_flag = hostile_to_PRO
+							has_country_flag = hostile_to_TOH
+						}
+					}
+					NOT = { any_enemy_country = { is_major = yes} }
+				}
+			}
 		}
 		
 		will_lead_to_war_with = KAN
@@ -2227,9 +2282,8 @@
 			}
 			### AI Strategy
 			if = {
-				limit = { has_country_flag = ai_path_army_reform }
+				limit = { has_country_flag = ai_path_army_reform }	# "Purge" is default, AI only needs to check the alternative
 				clr_country_flag = ai_path_army_reform
-				set_country_flag = ai_path_army_purge
 			}
 		}
 	}
@@ -3162,6 +3216,7 @@
 		available = {
 			NOT = { has_idea = free_trade }
 			NOT = { has_completed_focus = SHO_land_redistribution }
+			### Special AI strategy trigger
 			if = {
 				limit = { is_ai = yes }
 				hidden_trigger = {
@@ -3280,6 +3335,13 @@
 			if  = {
 				limit = { has_religion_5 = yes }
 				add_timed_idea = { idea = SHO_confucian_academy_spirit days = 365 }
+			}
+			## AI STRATEGY
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = ai_path_tokugawa }
+					set_country_flag = initial_strategy_completed
+				}
 			}
 		}
 	}
