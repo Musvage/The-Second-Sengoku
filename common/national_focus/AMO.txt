@@ -55,6 +55,7 @@ focus_tree = {
 			custom_effect_tooltip = loc_paragraph
 			custom_effect_tooltip = AMO_short_preparation_tt
 			hidden_effect = { if = { limit = { NOT = { has_country_flag = AMO_focus_tree_unlocked has_decision = AMO_countdown_to_war } } country_event = amaterasu.999 } }
+			set_country_flag = AMO_first_stage	# First stage is the initial AMO-SHO war, before the country chooses "Truce" or "Fight to the End"
 		}
 	}
 	
@@ -338,6 +339,7 @@ focus_tree = {
 			custom_effect_tooltip = loc_upon_selection
 			effect_tooltip = { add_days_remove  = { decision = AMO_countdown_to_war days = 60 } }
 			hidden_effect = { if = { limit = { NOT = { has_country_flag = AMO_focus_tree_unlocked has_decision = AMO_countdown_to_war } } country_event = amaterasu.999 } }
+			set_country_flag = AMO_first_stage	# First stage is the initial AMO-SHO war, before the country chooses "Truce" or "Fight to the End"
 		}
 	}
 	
@@ -642,7 +644,16 @@ focus_tree = {
 		y = 3
 		cost = 5
 		
-		available = { has_war_with = SHO has_global_flag = amo_sho_scripted_war_ongoing }
+		available = {
+			has_war_with = SHO
+			has_global_flag = amo_sho_scripted_war_ongoing
+			hidden_trigger = {
+				if = {
+					limit = { is_ai = yes }
+					has_country_flag = ai_path_fight
+				}
+			}
+		}
 		
 		bypass = { AMO_is_preparing_for_war = no NOT = { has_war_with = SHO has_global_flag = amo_sho_scripted_war_ongoing } }
 		
@@ -652,6 +663,8 @@ focus_tree = {
 		completion_reward = {
 			add_timed_idea = { idea = AMO_one_more_turn_spirit days = 365 }
 			hidden_effect = { if = { limit = { NOT = { has_country_flag = AMO_focus_tree_unlocked has_decision = AMO_countdown_to_war } } country_event = amaterasu.999 } }
+			clr_country_flag = AMO_first_stage	# First stage is the initial AMO-SHO war, before the country chooses "Truce" or "Fight to the End"
+			clr_country_flag = ai_path_fight
 		}
 	}
 	
@@ -668,7 +681,16 @@ focus_tree = {
 		y = 3
 		cost = 5
 		
-		available = { has_war_with = SHO has_global_flag = amo_sho_scripted_war_ongoing }
+		available = {
+			has_war_with = SHO
+			has_global_flag = amo_sho_scripted_war_ongoing
+			hidden_trigger = {
+				if = {
+					limit = { is_ai = yes }
+					NOT = { has_country_flag = ai_path_fight }
+				}
+			}
+		}
 		
 		bypass = { AMO_is_preparing_for_war = no NOT = { has_war_with = SHO has_global_flag = amo_sho_scripted_war_ongoing } }
 		
@@ -725,6 +747,8 @@ focus_tree = {
 			} else = {
 				custom_effect_tooltip = loc_accept_chance_low
 			}
+			clr_country_flag = AMO_first_stage	# First stage is the initial AMO-SHO war, before the country chooses "Truce" or "Fight to the End"
+			clr_country_flag = ai_path_fight	# shouldn't be here, removing just in case
 		}
 	}
 	
@@ -2807,7 +2831,7 @@ focus_tree = {
 		y = 1
 		cost = 10
 		
-		available = {	
+		available = {
 			NOT = { is_ally_with = SHO }
 			OR = {
 				KAN = {
@@ -2854,6 +2878,13 @@ focus_tree = {
 							is_ally_with = SHO
 						}
 					}
+				}
+			}
+			# AI strategy check
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					NOT = { has_country_flag = ai_path_clans }
 				}
 			}
 		}
@@ -2920,8 +2951,7 @@ focus_tree = {
 				}
 			}
 			### AI strategy
-			set_country_flag = ai_path_development
-			clr_country_flag = ai_path_clans
+			clr_country_flag = ai_path_clans	# "Common Enemy" is default, we only need to check the alternative
 		}
 	}
 	
@@ -3033,6 +3063,13 @@ focus_tree = {
 				has_government = democratic_socialism
 				has_government = communism
 			}
+			# AI strategy check
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					has_country_flag = ai_path_clans
+				}
+			}
 		}
 		
 		ai_will_do = { factor = 5 }
@@ -3059,8 +3096,7 @@ focus_tree = {
 			#	custom_effect_tooltip = "get help'
 			#}
 			### AI strategy
-			clr_country_flag = ai_path_development
-			set_country_flag = ai_path_clans
+			set_country_flag = ai_path_clans	# "Common Enemy" is default, we only need to check the alternative
 		}
 	}
 	

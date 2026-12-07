@@ -6,7 +6,7 @@ AMO_short_prepartion_plan = {
 		original_tag = KYU
 	}
 	enable = {
-		has_country_flag = ai_path_short_preparation
+		has_country_flag = ai_path_short_preparation	# Long is default, only checks for alternative
 	}
 	abort = {
 		NOT = { has_country_flag = ai_path_short_preparation }
@@ -21,9 +21,6 @@ AMO_short_prepartion_plan = {
 		AMO_short_preparation_fith_column
 		AMO_short_preparation_comandeer_ships
 		# the strategy ends here, another weekly evaluation will choose "generic war strategy", "truce" or "fight to the end"
-		
-		
-		
 	}
 	
 	focus_factors = {
@@ -56,10 +53,10 @@ AMO_long_prepartion_plan = {
 		original_tag = AMO
 	}
 	enable = {
-		has_country_flag = ai_path_long_preparation
+		NOT = { has_country_flag = ai_path_short_preparation } # Long is default, only checks for alternative
 	}
 	abort = {
-		NOT = { has_country_flag = ai_path_long_preparation }
+		has_country_flag = ai_path_short_preparation
 	}
 	
 	ai_national_focuses = {
@@ -226,13 +223,13 @@ AMO_generic_war_plan = {
 
 AMO_development_plan = {
 	name = "Knigh's Development Plan"
-	desc = "Focus on economic bonuses and international cooperation"
+	desc = "Focus on economic bonuses and international cooperation - this plan is prioritized if the Shogunate is strong."
 	
 	allowed = {
 		original_tag = AMO
 	}
 	enable = {
-		has_country_flag = ai_path_development
+		NOT = { has_country_flag = ai_path_clans }
 	}
 	abort = {
 		NOT = { has_global_flag = amo_sho_scripted_war_ongoing }
@@ -252,7 +249,7 @@ AMO_development_plan = {
 	}
 
 	ideas = {
-		
+		AMO_security_metsuke = 2
 	}
 
 	# Keep small, as it is used as a factor for some things (such as research needs)
@@ -267,7 +264,7 @@ AMO_development_plan = {
 
 AMO_clan_alliance_plan = {
 	name = "Knigh's Clanic Plan"
-	desc = "Focus on economic bonuses and gaining support of clans"
+	desc = "Focus on economic bonuses and gaining support of clans  - this plan is prioritized the Knights captured some territory already"
 	
 	allowed = {
 		original_tag = AMO
@@ -293,7 +290,7 @@ AMO_clan_alliance_plan = {
 	}
 
 	ideas = {
-		
+		AMO_generic_agent_of_terror_japan = 2
 	}
 
 	# Keep small, as it is used as a factor for some things (such as research needs)
@@ -308,7 +305,7 @@ AMO_clan_alliance_plan = {
 
 AMO_gear_up_to_war_plan = {
 	name = "Knigh's Second Blow Against the Shogunate"
-	desc = "Build up to a second war with the Shogunate"
+	desc = "Build up to a second war with the Shogunate - this plan is prioritized if the Shogunate is weak."
 	
 	allowed = {
 		original_tag = AMO
@@ -316,15 +313,16 @@ AMO_gear_up_to_war_plan = {
 	enable = {
 		has_country_flag = hostile_to_SHO
 		NOT = { has_war = yes }
+		NOT = { has_completed_focus = AMO_finish_shogunate }
 	}
 	abort = {
-			SHO = {
-				NOT = {
-					exists = no
-					is_subject_of = AMO
-					is_in_faction_with = AMO
-					has_war_with = AMO
-				}
+		has_completed_focus = AMO_finish_shogunate
+		SHO = {
+			NOT = {
+				exists = no
+				is_subject_of = AMO
+				is_in_faction_with = AMO
+				has_war_with = AMO
 			}
 		}
 	}

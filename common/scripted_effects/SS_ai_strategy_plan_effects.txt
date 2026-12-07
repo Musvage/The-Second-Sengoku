@@ -30,7 +30,18 @@
 
 # No all countries need to check every country, only the ones with specific AI strategies plans
 
+# The tag is repeated within the tag-specific effect so it can be used within any scope easily (example bellow)
+#	SHO_choose_stategy_plan = {
+#		SHO = {
+#			# AI pondering
+#		}
+#	}
+
 # Note for future developments: try keeping the values for each factor the same, so behavior is standardised
+
+
+
+### Without furter ado, the AI strategies:
 
 # EASTERNS {
 
@@ -771,9 +782,115 @@ IMS_choose_stategy_plan = {
 } d_IMS_choose_stategy_plan = { IMS_choose_stategy_plan = yes log = "IMS_choose_stategy_plan" }
 
 AMO_choose_stategy_plan = {
+	# AMO's AI strategy is a bit different because they have one main enemy (SHO) and need a more careful check about which path to follow after the initial war starts
 	AMO = {
-		# if KAN/PRO are left-leaning, AMO is likely to choose Common Enemies
-		# if KAN/PRO/TOH are hostile towards SHO, AMO is likely to gear for war faster
+		# Strategy before the war is randomly choosen and adjuested once based on the focus choosen by SHO
+		
+		# Strategy after the war starts is choosen once after a few weeks
+		# if the initial war is going well, choose AMO_resolution_one_more_turn (Fight to the End)
+		# if the initial war is going badly, choose AMO_resolution_end_war (Truce!)
+		
+		# After the initial war is over, the strategy is choosen like any other country
+		# if SHO is weak, gear up for war (priority check)
+		# if AMO captured territory, prefer AMO_call_clans (Align with Nobility)
+		# if AMO did not capture territory, prefer AMO_common_enemy (A Common Enemy)
+		
+		# some strategies are locked if they completed mutually exclusive focuses
+
+		if = {
+			limit = { country_exists = SHO }
+			set_temp_variable = { AMO_strength = AMO.num_battalions }
+			add_to_temp_variable = { AMO_strength = AMO.num_of_military_factories}
+			set_temp_variable = { SHO_strength = SHO.num_battalions }
+			add_to_temp_variable = { SHO_strength = SHO.num_of_military_factories}
+			set_temp_variable = { other_strength = 0 }
+			every_country = {
+				limit = { NOT = { tag = SHO tag = AMO } }
+				set_temp_variable = { other_strength = THIS.num_battalions }
+				add_to_temp_variable = { other_strength = THIS.num_of_military_factories}
+				if = {
+					limit = { is_neighbor_of = SHO }
+					multiply_temp_variable = { other_strength = 0.5 }
+				} else = {
+					multiply_temp_variable = { other_strength = 0.25 }
+				}
+			}
+			subtract_from_temp_variable = { SHO_strength = other_strength }
+			log = "AMO amo_sho_scripted_war_ongoing AI check: AMO_strength [?AMO_strength]/ SHO_strength [?SHO_strength]"
+			# get benchmarks for later
+			set_temp_variable = { SHO_strength_1 = SHO_strength }	multiply_temp_variable = { SHO_strength_3 = 0.5 }
+			set_temp_variable = { SHO_strength_2 = SHO_strength }	multiply_temp_variable = { SHO_strength_3 = 0.75 }
+			set_temp_variable = { SHO_strength_3 = SHO_strength }	multiply_temp_variable = { SHO_strength_3 = 2 }
+		}
+
+		if = {
+			limit = { has_country_flag = AMO_first_stage }	# First stage is the initial AMO-SHO war, before the country chooses "Truce" or "Fight to the End"
+			multiply_temp_variable = { SHO_strength = 0.75 }
+			if = {
+				limit = { has_global_flag = amo_sho_scripted_war_ongoing check_variable = { AMO_strength > SHO_strength }
+					set_country_flag = ai_path_fight	# default is "Truce", we only need to check the alternative
+				}
+			} else = { clr_country_flag = ai_path_fight}
+		} else = {
+			# at this point, there is no scripted truce any more (except for possible decision by SHO, which is decided ad-hoc)
+			# decision is whether to align with foreing powers of clans, which comes down to how much territory they hold (clans core states, foreigners give resources)
+			clr_country_flag = ai_path_clans
+			if = {
+				limit = {
+					NOT = { has_completed_focus = AMO_common_enemy }	# "Common Enemy" is default, we only need to check the alternative 
+					OR = {
+						has_completed_focus = AMO_call_clans
+						num_of_controlled_states > 4
+					}
+				}
+				set_country_flag = ai_path_clans
+			}
+		}
+		# Next stage assumes AMO is at peace, and must choose whether to develop further or gear up for war with SHO
+
+		set_temp_variable = { hostility_SHO = 0 }	# their mutual opinion does not matter
+		
+		multiply_temp_variable = { hostility_SHO = -1 }
+			# check ideology
+				# actually, don't! AMO and SHO hate each other regardless
+			
+			# previous decisions
+				# this decision must be more dynamic
+
+			# check diplomatic factors
+		if = { limit = { has_war_with = SHO }										add_to_temp_variable = { hostility_SHO = 1000 } }
+		if = { limit = { is_in_faction_with = SHO }									add_to_temp_variable = { hostility_SHO = -500 } }
+		if = { limit = { is_justifying_wargoal_against = SHO }						add_to_temp_variable = { hostility_SHO = 100 } }
+		if = { limit = { is_embargoing = SHO }										add_to_temp_variable = { hostility_SHO = 200 } }
+		if = { limit = { has_wargoal_against = SHO }								add_to_temp_variable = { hostility_SHO = 200 } }
+		if = { limit = { SHO = { is_justifying_wargoal_against = AMO } }			add_to_temp_variable = { hostility_SHO = 200 } }
+		if = { limit = { SHO = { is_embargoing = AMO } }							add_to_temp_variable = { hostility_SHO = 200 } }
+		if = { limit = { SHO = { has_wargoal_against = AMO } }						add_to_temp_variable = { hostility_SHO = 400 } }
+			# check strategic factors
+		if = { limit = { has_war = yes }											add_to_temp_variable = { hostility_SHO = -200 } }
+		if = { limit = { SHO = { has_war = yes } }									add_to_temp_variable = { hostility_SHO = 200 } }
+		if = { limit = { SHO = { has_completed_focus = KAN_end_schism } }			add_to_temp_variable = { hostility_SHO = 200 } }
+		if = { limit = { SHO = { has_idea = SHO_united_front_spirit } 																	# both are members of Nagoya Pact
+								 has_idea = SHO_united_front_spirit }				add_to_temp_variable = { hostility_SHO = -200 } }
+		if = { limit = { check_variable = { AMO_strength < SHO_strength_1 } }		add_to_temp_variable = { hostility_SHO = -100 } }
+		if = { limit = { check_variable = { AMO_strength > SHO_strength_1 } }		add_to_temp_variable = { hostility_SHO = 100 } }
+		if = { limit = { check_variable = { AMO_strength < SHO_strength_2 } }		add_to_temp_variable = { hostility_SHO = -100 } }
+		if = { limit = { check_variable = { AMO_strength > SHO_strength_2 } }		add_to_temp_variable = { hostility_SHO = 100 } }
+		if = { limit = { check_variable = { AMO_strength > SHO_strength_3 } }		add_to_temp_variable = { hostility_SHO = 100 } }
+				# final decision
+		if = {
+			limit = { check_variable = { hostility_SHO > 499 } }
+			clr_country_flag = friendly_to_SHO
+			set_country_flag = hostile_to_SHO log = "[THIS.GetName] is hostile towards [SHO.GetName]"
+		} else_if = {
+			limit = { check_variable = { hostility_SHO < -249 } }
+			clr_country_flag = hostile_to_SHO
+			set_country_flag = friendly_to_SHO log = "[THIS.GetName] is friendly towards [SHO.GetName]"
+		} else = {
+			clr_country_flag = hostile_to_SHO
+			clr_country_flag = friendly_to_SHO log = "[THIS.GetName] is neutral towards [SHO.GetName]"
+		}
+
 	}
 } d_AMO_choose_stategy_plan = { AMO_choose_stategy_plan = yes log = "AMO_choose_stategy_plan" }
 
