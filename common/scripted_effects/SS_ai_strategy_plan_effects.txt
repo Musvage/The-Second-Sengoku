@@ -801,6 +801,10 @@ AMO_choose_stategy_plan = {
 			limit = { country_exists = SHO }
 			set_temp_variable = { AMO_strength = AMO.num_battalions }
 			add_to_temp_variable = { AMO_strength = AMO.num_of_military_factories}
+			if = {
+				limit = { num_of_controlled_factories > 4 }
+				multiply_temp_variblae = { AMO_strength = 1.2 }
+			}
 			set_temp_variable = { SHO_strength = SHO.num_battalions }
 			add_to_temp_variable = { SHO_strength = SHO.num_of_military_factories}
 			set_temp_variable = { other_strength = 0 }
@@ -824,13 +828,13 @@ AMO_choose_stategy_plan = {
 		}
 
 		if = {
-			limit = { has_country_flag = AMO_first_stage }	# First stage is the initial AMO-SHO war, before the country chooses "Truce" or "Fight to the End"
+			limit = { has_country_flag = AMO_first_stage }	# First stage is the initial AMO-SHO war, before the country chooses "Truce" or "Fight to the End"	// In this stage, strategy is check after each focus is completed until One More Turn/Truce
 			multiply_temp_variable = { SHO_strength = 0.75 }
 			if = {
 				limit = { has_global_flag = amo_sho_scripted_war_ongoing check_variable = { AMO_strength > SHO_strength }
 					set_country_flag = ai_path_fight	# default is "Truce", we only need to check the alternative
 				}
-			} else = { clr_country_flag = ai_path_fight}
+			} else = { clr_country_flag = ai_path_fight }
 		} else = {
 			# at this point, there is no scripted truce any more (except for possible decision by SHO, which is decided ad-hoc)
 			# decision is whether to align with foreing powers of clans, which comes down to how much territory they hold (clans core states, foreigners give resources)

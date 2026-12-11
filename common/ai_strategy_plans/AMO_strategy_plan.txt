@@ -116,15 +116,17 @@ AMO_initial_war_plan = {
 		AMO_short_preparation_fith_column
 		AMO_short_preparation_comandeer_ships
 		# regular focuses
-		AMO_resolution_one_more_turn AMO_resolution_end_war	# for AI, they will be locked behind a trigger that will be evaluated as war progresses
-		AMO_commissioner_chief_of_staff
-		AMO_commissioner_supply
 		AMO_focus_production
 		AMO_focus_production_weapons_1
 		AMO_focus_production_weapons_2
+		AMO_resolution_one_more_turn AMO_resolution_end_war	# for AI, they will be locked behind a trigger that will be evaluated as war progresses
+		AMO_research_focus
+		AMO_research_focus_military_1
+		AMO_commissioner_chief_of_staff
+		AMO_commissioner_supply
 		AMO_open_legations
-		AMO_call_clans
-		AMO_call_clans2
+		AMO_call_clans	AMO_common_enemy		# for AI, they will be locked behind a trigger that will be evaluated as war progresses
+		AMO_call_clans2	AMO_international_support
 		AMO_commissioner_chief_of_staff_land
 		AMO_commissioner_finance
 		AMO_commissioner_finance_banks
@@ -184,8 +186,8 @@ AMO_generic_war_plan = {
 		AMO_focus_production_weapons_1
 		AMO_focus_production_weapons_2
 		AMO_open_legations
-		AMO_call_clans
-		AMO_call_clans2
+		AMO_call_clans	AMO_common_enemy		# for AI, they will be locked behind a trigger that will be evaluated as war progresses
+		AMO_call_clans2	AMO_international_support
 		AMO_commissioner_chief_of_staff_land
 		AMO_commissioner_finance
 		AMO_commissioner_finance_banks
@@ -221,23 +223,50 @@ AMO_generic_war_plan = {
 	}
 }
 
-AMO_development_plan = {
-	name = "Knigh's Development Plan"
-	desc = "Focus on economic bonuses and international cooperation - this plan is prioritized if the Shogunate is strong."
+AMO_development_and_patience_plan = {
+	name = "Knigh's Peaceful Development Plan"
+	desc = "Focus on economic bonuses and international cooperation, attack Shogunate later - this plan is prioritized if the Shogunate is strong."
 	
 	allowed = {
 		original_tag = AMO
 	}
 	enable = {
-		NOT = { has_country_flag = ai_path_clans }
+		NOT = {
+			has_country_flag = ai_path_clans
+			has_country_flag = hostile_to_SHO
+		}
 	}
 	abort = {
-		NOT = { has_global_flag = amo_sho_scripted_war_ongoing }
-		has_country_flag = hostile_to_SHO
+		OR = {
+			has_country_flag = hostile_to_SHO
+			has_country_flag = ai_path_clans
+		}
 	}
 	
 	ai_national_focuses = {
-		
+		AMO_focus_production
+		AMO_research_focus
+		AMO_focus_commissioner_supply
+		AMO_focus_production_2
+		AMO_focus_commissioner_development
+		AMO_focus_production_weapons_1
+		AMO_research_focus_industry_1
+		AMO_focus_production_3
+		AMO_focus_production_weapons_2
+		AMO_research_focus_military_1
+		AMO_focus_commissioner_chief_of_staff
+		AMO_focus_commissioner_finance
+		AMO_focus_commissioner_finance_banks
+		AMO_focus_commissioner_supply_trucks
+		AMO_focus_commissioner_finance_weapons
+		AMO_focus_commissioner_chief_of_staff_land
+		AMO_focus_commissioner_chief_of_staff_specops
+		AMO_open_legations
+		AMO_common_enemy
+		AMO_international_support
+		AMO_common_enemy2
+		AMO_finish_shogunate
+		AMO_path_unification
 	}
 	
 	focus_factors = {
@@ -262,23 +291,114 @@ AMO_development_plan = {
 	}
 }
 
-AMO_clan_alliance_plan = {
-	name = "Knigh's Clanic Plan"
-	desc = "Focus on economic bonuses and gaining support of clans  - this plan is prioritized the Knights captured some territory already"
+AMO_development_and_haste_plan = {
+	name = "Knigh's Aggressive Development Plan"
+	desc = "Focus a few economic bonuses and international cooperation, attack Shogunate as soon as possible - this plan is prioritized if the Shogunate is weak."
+	
+	allowed = {
+		original_tag = AMO
+	}
+	enable = {
+		NOT = {	has_country_flag = ai_path_clans }
+		has_country_flag = hostile_to_SHO
+	}
+	abort = {
+		OR = {
+			NOT = { has_country_flag = hostile_to_SHO }
+			has_country_flag = ai_path_clans
+		}
+	}
+	
+	ai_national_focuses = {
+		AMO_focus_production
+		AMO_focus_commissioner_supply
+		AMO_research_focus
+		AMO_focus_commissioner_development
+		AMO_focus_production_weapons_1
+		AMO_open_legations
+		AMO_focus_production_weapons_2
+		AMO_common_enemy
+		AMO_international_support
+		AMO_finish_shogunate
+		AMO_common_enemy2
+		AMO_focus_production_2
+		AMO_focus_production_3
+		AMO_focus_commissioner_chief_of_staff
+		AMO_focus_commissioner_finance
+		AMO_focus_commissioner_finance_banks
+		AMO_focus_commissioner_supply_trucks
+		AMO_focus_commissioner_finance_weapons
+		AMO_focus_commissioner_chief_of_staff_land
+		AMO_research_focus_military_1
+		AMO_research_focus_industry_1
+		AMO_focus_commissioner_chief_of_staff_specops
+		AMO_path_unification
+	}
+	
+	focus_factors = {
+		
+	}				
+
+	research = {
+
+	}
+
+	ideas = {
+		AMO_security_metsuke = 2
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}
+
+AMO_clans_and_patience_plan = {
+	name = "Knigh's Peaceful Clanic Plan"
+	desc = "Focus on economic bonuses and gaining support of clans, attack Shogunate later - this plan is prioritized if the Shogunate is strong"
 	
 	allowed = {
 		original_tag = AMO
 	}
 	enable = {
 		has_country_flag = ai_path_clans
+		NOT = { has_country_flag = hostile_to_SHO }
 	}
 	abort = {
-		NOT = { has_global_flag = amo_sho_scripted_war_ongoing }
-		has_country_flag = hostile_to_SHO
+		OR = {
+			NOT = { has_country_flag = ai_path_clans }
+			has_country_flag = hostile_to_SHO
+		}
 	}
 	
 	ai_national_focuses = {
-		
+		AMO_focus_production
+		AMO_research_focus
+		AMO_focus_commissioner_supply
+		AMO_focus_production_2
+		AMO_focus_production_weapons_1
+		AMO_research_focus_industry_1
+		AMO_focus_production_3
+		AMO_focus_production_weapons_2
+		AMO_focus_commissioner_development
+		AMO_research_focus_military_1
+		AMO_focus_commissioner_chief_of_staff
+		AMO_focus_commissioner_finance
+		AMO_focus_commissioner_finance_banks
+		AMO_focus_commissioner_supply_trucks
+		AMO_focus_commissioner_finance_loans
+		AMO_focus_commissioner_chief_of_staff_land
+		AMO_focus_commissioner_chief_of_staff_samurai
+		AMO_open_legations
+		AMO_call_clans
+		AMO_call_clans2
+		AMO_call_clans3
+		AMO_finish_shogunate
+		AMO_path_unification
 	}
 	
 	focus_factors = {
@@ -303,27 +423,21 @@ AMO_clan_alliance_plan = {
 	}
 }
 
-AMO_gear_up_to_war_plan = {
-	name = "Knigh's Second Blow Against the Shogunate"
-	desc = "Build up to a second war with the Shogunate - this plan is prioritized if the Shogunate is weak."
+AMO_clans_and_haste_plan = {
+	name = "Knigh's Aggressive Clanic Plan"
+	desc = "Focus on a few economic bonuses and gaining support of clans, then attack Shogunate  - this plan is prioritized if the Shogunate is weak"
 	
 	allowed = {
 		original_tag = AMO
 	}
 	enable = {
+		has_country_flag = ai_path_clans
 		has_country_flag = hostile_to_SHO
-		NOT = { has_war = yes }
-		NOT = { has_completed_focus = AMO_finish_shogunate }
 	}
 	abort = {
-		has_completed_focus = AMO_finish_shogunate
-		SHO = {
-			NOT = {
-				exists = no
-				is_subject_of = AMO
-				is_in_faction_with = AMO
-				has_war_with = AMO
-			}
+		NOT = {
+			has_country_flag = ai_path_clans
+			has_country_flag = hostile_to_SHO
 		}
 	}
 	
@@ -332,7 +446,29 @@ AMO_gear_up_to_war_plan = {
 	}
 	
 	focus_factors = {
-		
+		AMO_focus_production
+		AMO_research_focus
+		AMO_focus_commissioner_supply
+		AMO_focus_production_weapons_1
+		AMO_open_legations
+		AMO_focus_production_2
+		AMO_call_clans
+		AMO_focus_production_weapons_2
+		AMO_call_clans2
+		AMO_call_clans3
+		AMO_finish_shogunate
+		AMO_research_focus_industry_1
+		AMO_focus_production_3
+		AMO_focus_commissioner_development
+		AMO_research_focus_military_1
+		AMO_focus_commissioner_chief_of_staff
+		AMO_focus_commissioner_finance
+		AMO_focus_commissioner_finance_banks
+		AMO_focus_commissioner_supply_trucks
+		AMO_focus_commissioner_finance_loans
+		AMO_focus_commissioner_chief_of_staff_land
+		AMO_focus_commissioner_chief_of_staff_samurai
+		AMO_path_unification
 	}				
 
 	research = {
@@ -340,7 +476,7 @@ AMO_gear_up_to_war_plan = {
 	}
 
 	ideas = {
-		
+		AMO_generic_agent_of_terror_japan = 2
 	}
 
 	# Keep small, as it is used as a factor for some things (such as research needs)
