@@ -1064,20 +1064,56 @@ country_event = { # reset focus tree to restart AI strategy
 	hidden = yes
 
 	immediate = {
+		log = "AMO will re-evaluete its initial strategy"
 		if = {
 			limit = {
 				SHO = {
+					OR = {
+						focus_progress = {
+							focus = SHO_army_reform_plan
+							progress > 0.01
+						}
+						focus_progress = {
+							focus = SHO_army_purge_disloyalty
+							progress > 0.01
+						}
+					}
+				}
+			}
+			# if SHO is going for early reform/purge, pick strategy AMO_short_prepartion_plan ("War is at Hand!")
+			log = "SHO is going for early reform"
+			if = {
+				limit = { has_country_flag = ai_path_short_preparation }
+				log = "do nothing, maintain strategy"
+			} else = {
+				set_country_flag = ai_path_short_preparation
+				mark_focus_tree_layout_dirty = yes
+				log = "change stratregy to AMO_short_prepartion_plan"
+			}
+		} else_if = {
+			limit = {
+				SHO = {
 					focus_progress = {
-						focus = SHO_army_reform_plan
+						focus = SHO_suppress_opposition
 						progress > 0.01
 					}
 				}
 			}
-			if = { limit = { has_country_flag = ai_path_short_preparation } clr_country_flag = ai_path_short_preparation }	# Long is default, only checks for alternative
-		} else = {
-			set_country_flag = ai_path_short_preparation
-		}
-		mark_focus_tree_layout_dirty = yes
+			if = {
+				limit = { has_country_flag = ai_path_short_preparation }
+				log = "do nothing, maintain strategy"
+			} else = {
+				random_list = {
+					1 = { log = "do nothing, maintain strategy" }
+					1 = {
+						set_country_flag = ai_path_short_preparation
+						mark_focus_tree_layout_dirty = yes
+						log = "change stratregy to AMO_short_prepartion_plan"
+					}
+				}
+			}
+			# if SHO is going to supress opposition, it is more likely to purge army early
+		} else = { log = "do nothing, maintain strategy" }
 	}
 }
 
