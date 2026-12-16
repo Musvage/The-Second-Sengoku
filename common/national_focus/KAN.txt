@@ -9,6 +9,8 @@ focus_tree = {
 	}
 	continuous_focus_position = { x = 200 y = 750}
 	
+	## Note: some focuses have the trigger "KAN_foreign_policy_cooldown", which is checked at the start of the focus. Its purpuse is to artifically delay focuses that are listed together in the AI strategy file without putting overly complex checks there (which is check every day)
+	
 	### Internal Legitimacy Path {
 	
 	focus = {
@@ -90,6 +92,8 @@ focus_tree = {
 				unification_get_score = yes
 			}
 			KAN_hirohito = { custom_effect_tooltip = unification_score_bonus_20_f }
+			# AI strategy
+			set_country_flag = initial_strategy_completed
 		}
 	}
 	
@@ -252,6 +256,8 @@ focus_tree = {
 			custom_effect_tooltip = religious_unrest_plus_100_percent
 			custom_effect_tooltip = conversion_shinto_25_tt
 			hidden_effect = { set_country_religion_modifier = yes }
+			# AI strategy
+			set_country_flag = initial_strategy_completed
 		}
 	}
 	
@@ -883,6 +889,8 @@ focus_tree = {
 				add_ideas = KAN_hirohito_popular_figurehead
 				custom_effect_tooltip = KAN_preserve_imperial_family_effect
 			}
+			# AI strategy
+			set_country_flag = initial_strategy_completed
 		}
 	}
 	
@@ -1407,7 +1415,22 @@ focus_tree = {
 		ai_will_do = { factor = 5 }
 		
 		available = {
-			NOT = { has_war_with = PRO is_justifying_wargoal_against = PRO PRO = { is_justifying_wargoal_against = PRO } }
+			NOT = {
+				has_war_with = PRO
+				is_justifying_wargoal_against = PRO
+				PRO = { is_justifying_wargoal_against = KAN }
+			}
+			## Special AI check
+			hidden_trigger = {
+				if = {
+					limit = { is_ai = yes }
+					has_country_flag = friendly_to_PRO
+					has_country_flag = {
+						flag = KAN_foreign_policy_cooldown
+						days > 140
+					}
+				}
+			}
 		}
 		
 		bypass = {
@@ -1494,6 +1517,8 @@ focus_tree = {
 			} else = {
 				custom_effect_tooltip = loc_accept_chance_low
 			}
+			clr_country_flag = KAN_foreign_policy_cooldown	# reset it!
+			set_country_flag = KAN_foreign_policy_cooldown
 		}
 	}
 	
@@ -1518,6 +1543,19 @@ focus_tree = {
 			has_equipment = { infantry_equipment > 899 }
 			NOT = { has_war_with = AMO is_justifying_wargoal_against = AMO AMO = { is_justifying_wargoal_against = KAN } }
 			has_global_flag = amo_sho_scripted_war_ongoing
+			## special AI check
+			hidden_trigger = {
+				if = {
+					limit = { is_ai = yes }
+					has_country_flag = friendly_to_AMO
+					has_country_flag = hostile_to_SHO
+					has_country_flag = {
+						flag = KAN_foreign_policy_cooldown
+						days > 140
+					}
+
+				}
+			}
 		}
 		
 		bypass = {
@@ -1555,6 +1593,8 @@ focus_tree = {
 			} else = {
 				custom_effect_tooltip = loc_accept_chance_high
 			}
+			clr_country_flag = KAN_foreign_policy_cooldown	# reset it!
+			set_country_flag = KAN_foreign_policy_cooldown
 		}
 	}
 	
@@ -1653,6 +1693,19 @@ focus_tree = {
 				NOT = { has_completed_focus = KAN_befriend_nationalists }
 				NOT = { REI = { has_completed_focus = REI_colonial_hegemony } }
 			}
+			## Special AI check
+			if = {
+				limit = { is_ai = yes }
+				hidden_trigger = {
+					has_country_flag = friendly_to_SHI
+					NOT = { has_country_flag = friendly_to_IMS }
+					has_country_flag = {
+						flag = KAN_foreign_policy_cooldown
+						days > 140
+					}
+
+				}
+			}
 		}
 		
 		relative_position_id = KAN_internal_legitimacy
@@ -1705,6 +1758,8 @@ focus_tree = {
 			} else = {
 				custom_effect_tooltip = loc_accept_chance_low
 			}
+			clr_country_flag = KAN_foreign_policy_cooldown	# reset it!
+			set_country_flag = KAN_foreign_policy_cooldown
 		}
 	}
 	
@@ -1733,6 +1788,22 @@ focus_tree = {
 #					has_country_flag = seto_crisis_strategy_back_ims
 #				}
 #			}
+			## Special AI check
+			if = {
+				limit = { is_ai = yes }
+				hidden_trigger = {
+					OR = {
+						has_country_flag = friendly_to_IMS
+						NOT = { has_country_flag = friendly_to_SHI
+								has_country_flag = hostile_to_IMS
+						}
+					}
+					has_country_flag = {
+						flag = KAN_foreign_policy_cooldown
+						days > 140
+					}
+				}
+			}
 		}
 		
 		ai_will_do = { factor = 5 }
@@ -1778,6 +1849,8 @@ focus_tree = {
 			} else = {
 				custom_effect_tooltip = loc_accept_chance_high
 			}
+			clr_country_flag = KAN_foreign_policy_cooldown	# reset it!
+			set_country_flag = KAN_foreign_policy_cooldown
 		}
 	}
 	
@@ -1808,6 +1881,18 @@ focus_tree = {
 				is_ally_with = CHU
 			}
 			is_neighbor_of = CHU
+			## Special AI check
+			if = {
+				limit = { is_ai = yes }
+				hidden_trigger = {
+					NOT = { has_war = yes}
+					has_country_flag = hostile_to_CHU
+					has_country_flag = {
+						flag = KAN_foreign_policy_cooldown
+						days > 140
+					}
+				}
+			}
 		}
 		
 		completion_reward = {
@@ -1864,6 +1949,8 @@ focus_tree = {
 			} else = {
 				custom_effect_tooltip = loc_accept_chance_low
 			}
+			clr_country_flag = KAN_foreign_policy_cooldown	# reset it!
+			set_country_flag = KAN_foreign_policy_cooldown
 		}
 	}
 	
@@ -1975,6 +2062,18 @@ focus_tree = {
 				is_ally_with = SHO
 			}
 			is_neighbor_of = SHO
+			## Special AI check
+			if = {
+				limit = { is_ai = yes }
+				hidden_trigger = {
+					NOT = { has_war = yes}
+					has_country_flag = hostile_to_SHO
+					has_country_flag = {
+						flag = KAN_foreign_policy_cooldown
+						days > 140
+					}
+				}
+			}
 		}
 		
 		completion_reward = {
@@ -2031,6 +2130,8 @@ focus_tree = {
 			} else = {
 				custom_effect_tooltip = loc_accept_chance_low
 			}
+			clr_country_flag = KAN_foreign_policy_cooldown	# reset it!
+			set_country_flag = KAN_foreign_policy_cooldown
 		}
 	}
 	
@@ -2787,6 +2888,8 @@ focus_tree = {
 			}
 			custom_effect_tooltip = paragraph_tt
 			custom_effect_tooltip = KAN_navy_focus_1_branch_tt
+			# AI strategy
+			set_country_flag = initial_strategy_completed
 		}
 	}
 	
