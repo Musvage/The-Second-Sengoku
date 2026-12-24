@@ -1419,6 +1419,7 @@ focus_tree = {
 				has_war_with = PRO
 				is_justifying_wargoal_against = PRO
 				PRO = { is_justifying_wargoal_against = KAN }
+				has_global_flag = KAN_befriend_edo_happened
 			}
 			## Special AI check
 			hidden_trigger = {
@@ -1434,11 +1435,15 @@ focus_tree = {
 		}
 		
 		bypass = {
-			
+			OR = {
+				has_global_flag = KAN_befriend_edo_happened
+				NOT = { country_exists = PRO }
+				has_war_with = PRO
+			}
 		}
 		
 		completion_reward = {
-			PRO = { country_event = kansai.31 }
+			PRO = { country_event = { id = kansai.31 hours = 4 random = 8 } }
 			custom_effect_tooltip = loc_paragraph
 			custom_effect_tooltip = loc_if_accept
 			effect_tooltip = {
@@ -2067,7 +2072,17 @@ focus_tree = {
 				limit = { is_ai = yes }
 				hidden_trigger = {
 					NOT = { has_war = yes}
-					has_country_flag = hostile_to_SHO
+					OR = {
+						has_country_flag = hostile_to_SHO
+						AND = {
+							NOT = {
+								has_country_flag = hostile_to_PRO
+								has_country_flag = hostile_to_CHU
+								has_country_flag = friendly_to_SHO
+								date > 1942.1.1
+							}
+						}
+					}
 					has_country_flag = {
 						flag = KAN_foreign_policy_cooldown
 						days > 140

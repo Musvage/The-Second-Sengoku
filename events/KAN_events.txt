@@ -36,7 +36,7 @@ country_event = { # Second Meiji Revolution (others' event)
 country_event = { # Help the Knights (AMO event)
 	id = kansai.11
 	title = kansai.11.t
-	desc = kansai.11.desc
+	desc = kansai.11.d
 	picture = GFX_report_event_ger_civil_war
 	is_triggered_only = yes
 	
@@ -126,7 +126,7 @@ country_event = { # Help the Knights (AMO event)
 country_event = { # Help the Knights - accept (KAN event - world)
 	id = kansai.12
 	title = kansai.12.t
-	desc = kansai.12.desc
+	desc = kansai.12.d
 	picture = GFX_report_event_japanese_soldiers_01
 	is_triggered_only = yes
 	
@@ -153,7 +153,7 @@ country_event = { # Help the Knights - accept (KAN event - world)
 country_event = { # Help the Knights - refuse (KAN event)
 	id = kansai.13
 	title = kansai.13.t
-	desc = kansai.13.desc
+	desc = kansai.13.d
 	picture = GFX_report_news_knights_map
 	is_triggered_only = yes
 	
@@ -163,7 +163,7 @@ country_event = { # Help the Knights - refuse (KAN event)
 country_event = { # Vassalize the Knights (AMO event)
 	id = kansai.14
 	title = kansai.14.t
-	desc = kansai.14.desc
+	desc = kansai.14.d
 	picture = GFX_report_event_ger_civil_war
 	is_triggered_only = yes
 	
@@ -235,10 +235,10 @@ country_event = { # Vassalize the Knights (AMO event)
 	}
 }
 
-country_event = { # Vassalize the Knights (KAN event)
+country_event = { # Vassalize the Knights - accept (KAN event)
 	id = kansai.15
 	title = kansai.15.t
-	desc = kansai.15.desc
+	desc = kansai.15.d
 	picture = GFX_report_event_ger_civil_war
 	is_triggered_only = yes
 	
@@ -287,15 +287,24 @@ country_event = { # Vassalize the Knights (KAN event)
 	
 }
 
-country_event = { # Vassalize the Knights (KAN event)
+country_event = { # Vassalize the Knights - refuse (KAN event)
 	id = kansai.16
 	title = kansai.16.t
-	desc = kansai.16.desc
+	desc = kansai.16.d
 	picture = GFX_report_event_ger_civil_war
 	is_triggered_only = yes
 	
+	major = yes
+	
+	show_major = { NOT = { tag = AMO } }
+	
 	option = {
+		trigger = { tag = KAN }
 		name = kansai.16.a
+	}
+	option = {
+		trigger = { NOT = { tag = KAN } }
+		name = kansai.16.b
 	}
 }
 
@@ -394,17 +403,28 @@ country_event = {	# Economic Aid to IMS
 country_event = { # Help the Seto Islands - refuse (KAN event)
 	id = kansai.23
 	title = kansai.23.t
-	desc = kansai.23.desc
-	picture = GFX_report_news_kyushu_map
+	desc = kansai.23.d
+	picture = GFX_report_event_seto_islands
 	is_triggered_only = yes
 	
-	option = { name = kansai.23.a }
+	major = yes
+
+	show_major = { NOT = { tag = SET } }
+	
+	option = {
+		trigger = { tag = KAN }
+		name = kansai.23.a
+	}
+	option = {
+		trigger = { NOT = { tag = KAN } }
+		name = kansai.23.b
+	}
 }
 
 country_event = { # Vassalize the Seto Islands (SET event)
 	id = kansai.24
 	title = kansai.24.t
-	desc = kansai.24.desc
+	desc = kansai.24.d
 	picture = GFX_report_event_ger_civil_war
 	is_triggered_only = yes
 	
@@ -439,6 +459,11 @@ country_event = { # Vassalize the Seto Islands (SET event)
 	option = {	# refuse 
 		name = kansai.24.b
 		KAN = { country_event = kansai.26 }
+		if = {
+			limit = { has_idea = KAN_subsidize_ims_spirit }
+			remove_ideas = KAN_subsidize_ims_spirit
+		}
+		hidden_effect = { every_possible_country = { limit = { has_idea = KAN_subsidize_ims_spirit } remove_ideas = KAN_subsidize_ims_spirit } }	# just in case SET changed tags
 		ai_chance = {
 			base = 100
 			modifier = {
@@ -471,10 +496,10 @@ country_event = { # Vassalize the Seto Islands (SET event)
 	}
 }
 
-country_event = { # Vassalize the Seto Islands (KAN event)
+country_event = { # Vassalize the Seto Islands - accept (KAN event)
 	id = kansai.25
 	title = kansai.25.t
-	desc = kansai.25.desc
+	desc = kansai.25.d
 	picture = GFX_report_event_ger_civil_war
 	is_triggered_only = yes
 	
@@ -523,15 +548,24 @@ country_event = { # Vassalize the Seto Islands (KAN event)
 	
 }
 
-country_event = { # Vassalize the Seto Islands (KAN event)
+country_event = { # Vassalize the Seto Islands - refuse (KAN event)
 	id = kansai.26
 	title = kansai.26.t
-	desc = kansai.26.desc
+	desc = kansai.26.d
 	picture = GFX_report_event_ger_civil_war
 	is_triggered_only = yes
 	
+	major = yes
+	
+	show_major = { NOT = { tag = SET } }
+	
 	option = {
+		trigger = { tag = KAN }
 		name = kansai.26.a
+	}
+	option = {
+		trigger = { NOT = { tag = KAN } }
+		name = kansai.26.b
 	}
 }
 
@@ -545,9 +579,58 @@ country_event = { # Help PRO (PRO event)	// THIS IS ALSO USED FOR PRO's FOCUS PR
 		text = kansai.31.t2
 		trigger = { FROM = { tag = PRO } }
 	}
-	desc = kansai.31.desc
-	picture = GFX_report_event_ger_civil_war
+	desc = {	# for some unkown reason these triggers dont seem to work well and all default to kansai.31.d2
+		trigger = {
+			FROM = {
+				any_character = {
+					is_hired_as_advisor = yes
+					has_advisor_role = political_adviser
+					OR = {
+						has_trait = commercial_representative
+						has_trait = career_diplomat
+					}
+				}
+			}
+		}
+		text = kansai.31.d1
+	}
+	desc = {
+		#trigger
+		text = kansai.31.d2
+	}
+	picture = GFX_report_event_generic_handshake
 	is_triggered_only = yes
+	
+	immediate = {
+		hidden_effect = {
+			set_global_flag = KAN_befriend_edo_happened
+			FROM = {
+				if = {
+					limit = {
+						any_character = {
+							is_hired_as_advisor = yes
+							has_advisor_role = political_adviser
+							OR = {
+								has_trait = commercial_representative
+								has_trait = career_diplomat
+							}
+						}
+					}
+					random_character = {
+						limit = {
+							is_hired_as_advisor = yes
+							has_advisor_role = political_adviser
+							OR = {
+								has_trait = commercial_representative
+								has_trait = career_diplomat
+							}
+						}
+						set_variable = { global.char_kansai_31 = THIS }
+					}
+				} else = { clear_variable = global.char_kansai_31 }
+			}
+		}
+	}
 	
 	option = {	# accept 
 		name = kansai.31.a	
@@ -571,7 +654,7 @@ country_event = { # Help PRO (PRO event)	// THIS IS ALSO USED FOR PRO's FOCUS PR
 			limit = { KAN = { has_government = neutrality } }
 			add_ideas = KAN_befriend_edo_neutrality_spirit
 		}
-		diplomatic_relation = { country = PRO relation = non_aggression_pact active = yes }
+		diplomatic_relation = { country = KAN relation = non_aggression_pact active = yes }
 		KAN = {
 			if = {
 				limit = { PRO = { has_government = autocracy } }
@@ -707,8 +790,8 @@ country_event = { # Help PRO (PRO event)	// THIS IS ALSO USED FOR PRO's FOCUS PR
 country_event = { # Help PRO - accept (KAN event - world)
 	id = kansai.32
 	title = kansai.32.t
-	desc = kansai.32.desc
-	picture = GFX_report_event_japanese_soldiers_01
+	desc = kansai.32.d
+	picture = GFX_report_event_generic_handshake
 	is_triggered_only = yes
 	
 	major = yes
@@ -730,8 +813,8 @@ country_event = { # Help PRO - accept (KAN event - world)
 country_event = { # Help PRO - refuse (KAN event)
 	id = kansai.33
 	title = kansai.33.t
-	desc = kansai.33.desc
-	picture = GFX_report_news_knights_map
+	desc = kansai.33.d
+	picture = GFX_report_event_generic_sign_treaty1
 	is_triggered_only = yes
 	
 	option = { name = kansai.33.a }
@@ -740,8 +823,8 @@ country_event = { # Help PRO - refuse (KAN event)
 country_event = { # The Enemy's Enemy (SHI event)
 	id = kansai.41
 	title = kansai.41.t
-	desc = kansai.41.desc
-	picture = GFX_report_event_ger_civil_war
+	desc = kansai.41.d
+	picture = GFX_report_event_seto_islands
 	is_triggered_only = yes
 	
 	option = {	# accept 
@@ -787,8 +870,8 @@ country_event = { # The Enemy's Enemy (SHI event)
 country_event = { # The Enemy's Enemy accept (KAN event)
 	id = kansai.42
 	title = kansai.42.t
-	desc = kansai.42.desc
-	picture = GFX_report_event_japanese_soldiers_01
+	desc = kansai.42.d
+	picture = GFX_report_event_seto_islands
 	is_triggered_only = yes
 	
 	major = yes
@@ -810,8 +893,8 @@ country_event = { # The Enemy's Enemy accept (KAN event)
 country_event = { # The Enemy's Enemy refuse (KAN event)
 	id = kansai.43
 	title = kansai.43.t
-	desc = kansai.43.desc
-	picture = GFX_report_news_knights_map
+	desc = kansai.43.d
+	picture = GFX_report_event_seto_islands
 	is_triggered_only = yes
 	
 	option = { name = kansai.43.a }
@@ -821,9 +904,27 @@ news_event = { # Address Shogunate Threat (KAN world event)
 	id = kansai.61
 	title = kansai.61.t
 	desc = kansai.61.d
-	
-	picture = GFX_report_event_hirohito
+	picture = GFX_unification_central_wide
 	is_triggered_only = yes
+	
+	immediate = {
+		hidden_effect = {
+			KAN = {
+				if = {
+					limit = { any_character = { is_field_marshal = yes is_country_leader = no } }
+					random_character = {
+						limit = { is_field_marshal = yes is_country_leader = no }
+						set_variable = { global.char_kansai_61 = THIS }
+					}
+				} else = {
+					random_character = {
+						limit = { is_corps_commander = yes is_country_leader = no }	# we can assume KAN has at least ONE general at any given time
+						set_variable = { global.char_kansai_61 = THIS }
+					}
+				}
+			}
+		}
+	}
 	
 	major = yes
 	
@@ -846,7 +947,7 @@ country_event = { # Address Shogunate Threat demmand control (SHO event)
 	title = kansai.62.t
 	desc = kansai.62.d
 	
-	picture = GFX_report_event_hirohito
+	picture = GFX_report_news_chubu_map
 	is_triggered_only = yes
 	
 	option = {	# accept
@@ -942,7 +1043,7 @@ news_event = { # Address Shogunate Threat, accept (KAN event)
 	title = kansai.63.t
 	desc = kansai.63.d
 	
-	picture = GFX_report_event_hirohito
+	picture = GFX_unification_central_wide
 	is_triggered_only = yes
 	
 	major = yes
@@ -966,7 +1067,7 @@ news_event = { # Address Shogunate Threat, refuse (KAN event)
 	title = kansai.64.t
 	desc = kansai.64.d
 	
-	picture = GFX_report_event_hirohito
+	picture = GFX_news_siege_relieve_1
 	is_triggered_only = yes
 	
 	major = yes
@@ -1005,8 +1106,27 @@ news_event = { # Address Army Threat (KAN world event)
 	title = kansai.71.t
 	desc = kansai.71.d
 	
-	picture = GFX_report_event_hirohito
+	picture = GFX_news_seto_islands
 	is_triggered_only = yes
+	
+	immediate = {
+		hidden_effect = {
+			KAN = {
+				if = {
+					limit = { any_character = { is_field_marshal = yes is_country_leader = no } }
+					random_character = {
+						limit = { is_field_marshal = yes is_country_leader = no }
+						set_variable = { global.char_kansai_71 = THIS }
+					}
+				} else = {
+					random_character = {
+						limit = { is_corps_commander = yes is_country_leader = no }	# we can assume KAN has at least ONE general at any given time
+						set_variable = { global.char_kansai_71 = THIS }
+					}
+				}
+			}
+		}
+	}
 	
 	major = yes
 	
@@ -1029,7 +1149,7 @@ country_event = { # Address Army Threat demmand control (CHU event)
 	title = kansai.72.t
 	desc = kansai.72.d
 	
-	picture = GFX_report_event_hirohito
+	picture = GFX_report_event_seto_islands
 	is_triggered_only = yes
 	
 	option = {	# accept
@@ -1187,7 +1307,7 @@ news_event = { # Address Army Threat, accept (KAN event)
 	title = kansai.73.t
 	desc = kansai.73.d
 	
-	picture = GFX_report_event_hirohito
+	picture = GFX_news_seto_islands
 	is_triggered_only = yes
 	
 	major = yes
@@ -1211,7 +1331,7 @@ news_event = { # Address Army Threat, refuse (KAN event)
 	title = kansai.74.t
 	desc = kansai.74.d
 	
-	picture = GFX_report_event_hirohito
+	picture = GFX_news_siege_relieve_1
 	is_triggered_only = yes
 	
 	major = yes
@@ -1242,526 +1362,5 @@ news_event = { # Address Army Threat, refuse (KAN event)
 	option = {
 		name = kansai.64.other
 		trigger = { NOT = { tag = KAN tag = CHU } }
-	}
-}
-
-### OLD STUFF BELLOW
-### OLD STUFF BELLOW
-### OLD STUFF BELLOW
-### OLD STUFF BELLOW
-
-country_event = { #civilwar
-	id = kansai.1
-	title = kansai.1.t
-	desc = kansai.1.desc
-	picture = GFX_report_event_ger_civil_war
-	is_triggered_only = yes
-	option = { #yep 
-		name = kansai.1.a
-		ai_chance = {
-			base = 100
-		}
-news_event = { days = 2 id = SSnews.18 }
-create_country_leader = {
-	name = "Fujisawa Ikunosuke"
-	desc = "POLITICS_SEMPILL_DESC"
-	picture = "gfx/leaders/Asia/Portrait_Asia_Generic_land_1.dds"
-	expire = "1965.1.1"
-	ideology = Socialism
-	traits = {
-
-	}
-}
-random_other_country = {
-				limit = {
-					original_tag = KAN
-					has_government = democratic
-				}
-				save_event_target_as = democratic_kan_civil_war
-				every_unit_leader = {
-					set_nationality = KAN
-				}
-			
-			}
-
-		}
-	}
-	
-country_event = { #civilwar
-	id = kansai.2
-	title = kansai.2.t
-	desc = kansai.2.desc
-	picture = GFX_report_event_ger_civil_war
-	is_triggered_only = yes
-	option = { #yep 
-		name = kansai.2.a
-		ai_chance = {
-			base = 100
-		}
-news_event = { days = 2 id = SSnews.20 }
-random_other_country = {
-				limit = {
-					original_tag = KAN
-					has_government = neutrality
-				}
-				save_event_target_as = fascist_kan_civil_war
-				every_unit_leader = {
-					set_nationality = KAN
-				}
-			
-			}
-			KAN = {
-				every_unit_leader = {
-					limit = {
-						OR = {
-							has_id = 810
-							has_id = 811
-							has_id = 812
-							has_id = 813
-							has_id = 814
-							has_id = 815
-							has_id = 816
-						}
-					}
-					set_nationality = event_target:fascist_kan_civil_war
-			   }
-			}
-
-		}
-	}
-	
-	country_event = { #showaconstitution
-	id = kansai.3
-	title = kansai.3.t
-	desc = kansai.3.desc
-	picture = GFX_report_event_generic_sign_treaty1
-	is_triggered_only = yes
-	option = { #yep 
-		name = kansai.3.a
-		ai_chance = {
-			base = 100
-		}
-set_politics = { ruling_party = democratic elections_allowed = yes }
-		}
-	}
-
-	country_event = { #Take Wakasa
-		id = kansai.4
-		title = kansai.4.t
-		desc = kansai.4.desc
-		picture = GFX_report_event_soldiers_trench
-		fire_only_once = yes
-
-		is_triggered_only = yes
-
-
-		option = { # Start incursion
-			name = kansai.4.a
-			ai_chance = {
-				base = 0.85
-			}
-			start_border_war = {
-				change_state_after_war = no
-				attacker = {
-					state = 89
-					num_provinces = 2
-					on_win = kansai.5
-					on_lose = kansai.6
-					on_cancel = kansai.6
-				}
-							
-				defender = {
-					state = 118
-					num_provinces = 3
-					on_win = generic_shogunate.3
-					on_lose = generic_shogunate.2
-					on_cancel = generic_shogunate.3
-				}
-			}
-			set_border_war_data = {
-				attacker = 89
-				defender = 118
-				defender_modifier = 0
-				combat_width = 100
-			}
-		}
-		option = { #do nothing
-			name = kansai.4.b
-			ai_chance = {
-				base = 0.15
-			}
-		}
-	}
-
-	country_event = { # Win border war event
-		id = kansai.5
-		title = kansai.5.t
-		desc = kansai.5.desc
-		picture = GFX_report_event_china_ledo_road
-		is_triggered_only = yes
-
-		option = {
-			name = kansai.5.a
-			ai_chance = {
-				base = 1
-			}
-
-			transfer_state = 118
-			add_state_core = 118
-		}
-
-	}
-
-	country_event = { # Lose border war event
-		id = kansai.6
-		title = kansai.6.t
-		desc = kansai.6.desc
-		picture = GFX_event_tur_machine_gunners
-
-		is_triggered_only = yes
-
-		option = {
-			name = kansai.6.a
-			ai_chance = {
-				base = 1
-			}
-
-			add_war_support = -0.05
-			add_manpower = -250
-
-		}
-	}
-
-	country_event = { # Event to be annexed by democratic SHO after civil war
-		id = kansai.7
-		title = kansai.7.t
-		desc = kansai.7.desc
-		picture = GFX_report_event_tanks_vietnam
-		fire_only_once = yes
-
-		trigger = {
-			original_tag = KAN
-			has_government = democratic
-			has_country_leader = {
-				name = "Constitutionalist High Command"
-				ruling_only = yes
-			}
-			has_civil_war = no
-		}
-
-		option = { # Petition to join SHO 
-			name = kansai.7.a
-			ai_chance = {
-				base = 1
-			}
-
-			SHO = {
-				country_event = shogunate.38
-			}
-
-			hidden_effect = {
-				SHO = {
-					set_country_flag = SHO_cancel_volunteers
-				}
-			}
-
-		}
-	}
-
-	country_event = { # Absolutists Win the War
-		id = kansai.8
-		title = kansai.8.t
-		desc = kansai.8.desc
-		fire_only_once = yes
-
-		trigger = {
-			original_tag = KAN
-			has_government = autocracy
-			has_country_leader = {
-				name = "Absolutist High Command"
-				ruling_only = yes
-			}
-			has_civil_war = no
-		}
-
-		option = { # Clear cosmetic tag and send event to SHO
-			name = kansai.8.a
-			drop_cosmetic_tag = yes
-			SHO = {
-				country_event = shogunate.49
-			}
-		}
-	}
-
-country_event = {
-	id = KAN_foreign_influence.1
-	title = KAN_foreign_influence.1.t
-	desc = KAN_foreign_influence.1.d
-	picture = GFX_report_event_generic_sign_treaty2
-
-	is_triggered_only = yes
-	fire_only_once = no
-
-	option = {
-		ai_chance = { 
-			factor = 10 # 20% chance
-
-			modifier = {
-				factor = 40 # 50% chance if monarchy above 70% support/popularity
-				KOB = {
-					autocracy > 0.69
-				}
-			}
-		}
-		name="Absolute!"
-		KAN = {
-			diplomatic_relation = {
-				country = KOB
-				relation = military_access
-			}
-			diplomatic_relation = {
-				country = KOB
-				relation = guarantee
-			}
-		}
-		KOB = {
-			diplomatic_relation = {
-				country = KAN
-				relation = military_access
-			}
-			diplomatic_relation = {
-				country = KAN
-				relation = guarantee
-			}
-			country_event = KOB_foreign_influence.4
-		}
-	}
-
-	option = {
-		ai_chance = { 
-			factor = 20 # 33.3% chance
-		}
-		name = "Only our ports, shall they be able to dock."
-		KAN = {
-			diplomatic_relation = {
-				country = KOB
-				relation = docking_rights
-			}
-		}
-		KOB = {
-			diplomatic_relation = {
-				country = KAN
-				relation = docking_rights
-			}
-			country_event = KOB_foreign_influence.4
-		}
-	}
-
-	option = {
-		ai_chance = { 
-			factor = 80 # 66.7% chance
-		}
-		name = "We shall not be apart of their affairs."
-		KOB = {
-			country_event = KOB_foreign_influence.3
-		}
-	}
-}
-
-country_event = {
-	id = KAN_foreign_influence.2
-	title = KAN_foreign_influence.2.t
-	desc = KAN_foreign_influence.2.d
-	picture = GFX_report_event_generic_sign_treaty1
-
-	is_triggered_only = yes
-
-	option = {
-        ai_chance = { base = 100 }
-        name="Perhaps change of control is what's needed."
-		custom_effect_tooltip = "Kobe will annex you. R This will result in a GAME OVER for you!"
-		
-		every_state = {
-			limit = { is_core_of = KAN }
-			add_core_of = KOB
-		}
-
-		### THIS BLOCK HERE IS WHAT ALLOWS FOR THE PLAYER TO JOIN THE WAR AND FIGHT ALL ENEMIES
-		KAN = {
-			every_enemy_country = {
-			  KOB = {
-				add_to_war = {
-				  enemy = PREV
-				  targeted_alliance = KAN
-				}
-			  }
-			}
-		}		
-
-		### TRANSFERS ALL STATES THE ENEMY OCCUPIES DURING THE WAR SO WHEN KOB IS TO ANNEX. THE ENEMY DOESNT GET CUCKED BY KOB AND ESSENTIALLY UNDOING WHAT PROGRESS THE ENEMY MADE
-		KAN = {
-			every_enemy_country = {
-				every_controlled_state = {
-				  limit = { is_owned_by = KAN }
-				  transfer_state_to = PREV
-			}
-		  }
-		}
-
-		KOB = {
-			annex_country = {
-				target = KAN
-			}
-		}
-		
-		KOB = {
-			annex_country = {
-				target = KAN
-			}
-
-			division_template = {
-				name="The Light Offense"
-				division_names_group = "BRENGL_INF_01"
-			 
-				regiments = {
-					infantry = { x = 0 y =0 }
-					infantry = { x = 0 y =1}
-					infantry = { x = 0 y =2}
-					infantry = { x = 0 y =3}
-					infantry = { x = 0 y =4}
-					infantry = { x = 1 y =0 }
-					infantry = { x = 1 y =1}
-					infantry = { x = 1 y =2}
-					infantry = { x = 1 y =3}
-					infantry = { x = 1 y =4}
-				}
-			 
-				support = {
-					artillery = { x = 0 y = 0 }
-					engineer = { x = 0 y = 1 }
-				}
-			}
-			 
-			division_template = {
-				name="The Wave Offensive"
-				division_names_group = "BRENGL_INF_01"
-			 
-				regiments = {
-					infantry = { x = 0 y =0 }
-					infantry = { x = 0 y =1}
-					infantry = { x = 0 y =2}
-					infantry = { x = 0 y =3}
-					infantry = { x = 0 y =4}
-					infantry = { x = 1 y =0 }
-					infantry = { x = 1 y =1}
-					infantry = { x = 1 y =2}
-					infantry = { x = 1 y =3}
-					infantry = { x = 1 y =4}
-					artillery_brigade = { x = 2 y =0 }
-					artillery_brigade = { x = 2 y =1}
-					artillery_brigade = { x = 2 y =2}
-					artillery_brigade = { x = 2 y =3}
-					artillery_brigade = { x = 2 y =4}
-				}
-			 
-				support = {
-					artillery = { x = 0 y = 0 }
-					engineer = { x = 0 y = 1 }
-				}
-			}
-
-			division_template = {
-				name="The Beasts of the Mountains"
-				division_names_group = "BRENGL_MNT_01"
-			 
-				regiments = {
-					mountaineers = { x = 0 y =0 }
-					mountaineers = { x = 0 y =1}
-					mountaineers = { x = 0 y =2}
-					mountaineers = { x = 0 y =3}
-					mountaineers = { x = 0 y =4}
-					infantry = { x = 1 y =0 }
-				}
-			 
-				support = {
-					recon = { x = 0 y = 0 }
-					engineer = { x = 0 y = 1 }
-					artillery = { x = 0 y = 2 }
-				}
-			}
-			
-			division_template = {
-				name="Town's Defense"
-				division_names_group = "BRENGL_INF_01"
-			 
-				regiments = {
-					anti_air_brigade = { x = 0 y =0 }
-					anti_air_brigade = { x = 0 y =1}
-					anti_air_brigade = { x = 0 y =2}
-					anti_air_brigade = { x = 0 y =3}
-					artillery_brigade = { x = 1 y =0 }
-					artillery_brigade = { x = 1 y =1}
-					artillery_brigade = { x = 1 y =2}
-					artillery_brigade = { x = 1 y =3}
-					infantry = { x = 2 y =0 }
-					infantry = { x = 2 y =1}
-					infantry = { x = 2 y =2}
-					infantry = { x = 2 y =3}
-				}
-			 
-				support = {
-					anti_air = { x = 0 y = 0 }
-					artillery = { x = 0 y = 1 }
-					engineer = { x = 0 y = 2 }
-				}
-			}
-
-			hidden_effect = {
-				# state id
-				32 = { create_unit = {
-					division = "division_template = \"Town's Defense\" start_experience_factor = 0.6"
-					owner = KOB
-					count = 3
-					} 
-				}
-				205 = { create_unit = {
-					division = "division_template = \"Town's Defense\" start_experience_factor = 0.4"
-					owner = KOB
-					count = 2
-					} 
-				}
-				18 = { create_unit = {
-					division = "division_template = \"The Beasts of the Mountains\" start_experience_factor = 1"
-					owner = KOB
-					count = 3
-					} 
-				}
-				61 = { create_unit = {
-					division = "division_template = \"The Light Offense\" start_experience_factor = 0.4"
-					owner = KOB
-					count = 5
-					} 
-				}
-				2 = { create_unit = {
-					division = "division_template = \"The Light Offense\" start_experience_factor = 0.2"
-					owner = KOB
-					count = 5
-					} 
-				}
-				64 = { create_unit = {
-					division = "division_template = \"The Beasts of the Mountains\" start_experience_factor = 1"
-					owner = KOB
-					count = 3
-					} 
-				}
-		}
-
-		}
-	}
-
-	option = {
-		ai_chance = { base = 0 }
-        name="Preposterous!"
-        KOB = { country_event = KOB_japanese.5 }
 	}
 }
