@@ -41,10 +41,21 @@ country_event = {	# SHO is purging/reforming army (target: AMO and other neighbo
 }
 
 
-country_event = {	# Assassination (automatic event)
+country_event = {	# Assassination (automatic event if player does not call congress)
 	id = shogunate.1
 	title = shogunate.1.t
-	desc = shogunate.1.d
+	desc = {
+		text = shogunate.1.d1
+		trigger = { unification_candidate = yes OR = { tag = SHO NOT = { has_government = communism has_government = democratic_socialism } } }
+	}
+	desc = {
+		text = shogunate.1.d2
+		trigger = { unification_candidate = yes NOT = { tag = SHO } OR = { has_government = communism has_government = democratic_socialism } }
+	}
+	desc = {
+		text = shogunate.1.d3
+		trigger = { unification_candidate = no }
+	}
 	picture = GFX_report_event_terrorism
 	
 	is_triggered_only = no
@@ -83,6 +94,12 @@ country_event = {	# Assassination (automatic event)
 	
 	immediate = {
 		hidden_effect = {
+			SHO = {
+				random_character = {
+					limit = { is_hired_as_advisor = yes has_advisor_role = security_chief }
+					set_variable = { global.sho_chief_security = THIS }
+				}
+			}
 			SHO = {
 				set_country_flag = shogun_assassination_attempt_happened
 				hidden_effect = {
@@ -155,7 +172,18 @@ country_event = {	# Assassination (automatic event)
 country_event = {	# Assassination (focus event) [triggered by SHO_call_congress]
 	id = shogunate.2
 	title = shogunate.2.t
-	desc = shogunate.2.d
+	desc = {
+		text = shogunate.2.d1
+		trigger = { unification_candidate = yes OR = { tag = SHO NOT = { has_government = communism has_government = democratic_socialism } } }
+	}
+	desc = {
+		text = shogunate.2.d2
+		trigger = { unification_candidate = yes NOT = { tag = SHO } OR = { has_government = communism has_government = democratic_socialism } }
+	}
+	desc = {
+		text = shogunate.2.d3
+		trigger = { unification_candidate = no }
+	}
 	picture = GFX_report_event_terrorism
 	
 	is_triggered_only = yes
@@ -163,6 +191,13 @@ country_event = {	# Assassination (focus event) [triggered by SHO_call_congress]
 	
 	immediate = {
 		hidden_effect = {
+			SHO = {
+				random_character = {
+					limit = { is_hired_as_advisor = yes has_advisor_role = security_chief }
+					set_variable = { global.sho_chief_security = THIS }
+					log = "has chief of security"
+				}
+			}
 			SHO = {
 				set_country_flag = shogun_assassination_attempt_happened
 				hidden_effect = {
@@ -576,7 +611,14 @@ country_event = {	# Befriend Germany, offer (target REI)
 country_event = {	# Befriend Germany, accept (target SHO)
 	id = shogunate.22
 	title = shogunate.22.t
-	desc = shogunate.d.22
+	desc = {
+		trigger = { REI = { NOT = { has_government = autocracy } } }
+		text = shogunate.22.d1
+	}
+	desc = {
+		trigger = { REI = { has_government = autocracy } }
+		text = shogunate.22.d2
+	}
 	picture = GFX_report_event_east_west_handshake
 	
 	is_triggered_only = yes
@@ -1077,7 +1119,14 @@ country_event = {	# Shogun is Sick
 country_event = {	# Shogun Dies! (natural causes)
 	id = shogunate.102
 	title = shogunate.102.t
-	desc = shogunate.102.d
+	desc = {
+		trigger = { SHO = { NOT = { has_country_flag = SHO_clear_reputation } } }
+		text = shogunate.102.d1
+	}
+	desc = {
+		trigger = { SHO = { has_country_flag = SHO_clear_reputation } }
+		text = shogunate.102.d2
+	}
 	picture = GFX_report_character_death
 	
 	fire_only_once = yes
