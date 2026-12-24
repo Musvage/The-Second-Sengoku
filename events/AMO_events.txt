@@ -476,7 +476,7 @@ country_event = { # Focus: Common Enemy
 country_event = { # A Common Enemy 
 	id = amaterasu.31
 	title = amaterasu.31.t
-	desc = amaterasu.31.d
+	desc =  amaterasu.31.d
 	picture = GFX_report_event_modern_samurai
 
 	is_triggered_only = yes
@@ -489,7 +489,6 @@ country_event = { # A Common Enemy
 		if = { limit = { tag = KAN } AMO = { custom_effect_tooltip = AMO_trade_subsidize_spirit_kan_tt_display } }
 		if = { limit = { tag = PRO } AMO = { custom_effect_tooltip = AMO_trade_subsidize_spirit_pro_tt_display } }
 		if = { limit = { tag = TOH } AMO = { custom_effect_tooltip = AMO_trade_subsidize_spirit_hto_tt_display } }
-
 		hidden_effect = { AMO = { country_event = amaterasu.312 } }
 	}
 	option = {
@@ -533,8 +532,47 @@ country_event = { # A Common Enemy
 country_event = { # A Common Enemy: send weapons (target: AMO)
 	id = amaterasu.311
 	title = amaterasu.311.t
-	desc = amaterasu.311.d
+	desc = {	
+		trigger = {
+			FROM = {
+				any_character = {
+					is_hired_as_advisor = yes
+					has_advisor_role = political_advisor
+					OR = { has_trait = commercial_representative has_trait = career_diplomat }
+				}
+			}
+		}
+		text = amaterasu.311.d1
+	}
+	desc = {	
+		#trigger
+		text = amaterasu.311.d2
+	}
 	picture = GFX_report_event_generic_rifles
+	
+	immediate = {
+		hidden_effect = {
+			FROM = {
+				if = {
+					limit = {
+						any_character = {
+							is_hired_as_advisor = yes
+							has_advisor_role = political_advisor
+							OR = { has_trait = commercial_representative has_trait = career_diplomat }
+						}
+					}
+					random_character = {
+						limit = {
+							is_hired_as_advisor = yes
+							has_advisor_role = political_advisor
+							OR = { has_trait = commercial_representative has_trait = career_diplomat }
+						}
+						set_variable = { global.char_amaterasu_311 = THIS }
+					}
+				} else = { clear_variable = global.char_amaterasu_311 }
+			}
+		}
+	}
 
 	is_triggered_only = yes
 	
@@ -580,8 +618,47 @@ country_event = { # A Common Enemy: send weapons (target: AMO)
 country_event = { # A Common Enemy: subsidize trade (target: AMO)
 	id = amaterasu.312
 	title = amaterasu.312.t
-	desc = amaterasu.312.d
+	desc = {	
+		trigger = {
+			FROM = {
+				any_character = {
+					is_hired_as_advisor = yes
+					has_advisor_role = political_advisor
+					OR = { has_trait = commercial_representative has_trait = career_diplomat }
+				}
+			}
+		}
+		text = amaterasu.312.d1
+	}
+	desc = {
+		# trigger
+		text = amaterasu.312.d2
+	}
 	picture = GFX_report_event_merchant_ship_01
+	
+	immediate = {
+		hidden_effect = {
+			FROM = {
+				if = {
+					limit = {
+						any_character = {
+							is_hired_as_advisor = yes
+							has_advisor_role = political_advisor
+							OR = { has_trait = commercial_representative has_trait = career_diplomat }
+						}
+					}
+					random_character = {
+						limit = {
+							is_hired_as_advisor = yes
+							has_advisor_role = political_advisor
+							OR = { has_trait = commercial_representative has_trait = career_diplomat }
+						}
+						set_variable = { global.char_amaterasu_312 = THIS }
+					}
+				} else = { clear_variable = global.char_amaterasu_312 }
+			}
+		}
+	}
 
 	is_triggered_only = yes
 	
@@ -635,10 +712,53 @@ country_event = { # A Common Enemy: subsidize trade (target: AMO)
 country_event = { # A Common Enemy: send manpower (target: AMO)
 	id = amaterasu.313
 	title = amaterasu.313.t
-	desc = amaterasu.313.d
+	desc = {	
+		trigger = {
+			FROM = {
+				OR = {
+					any_character = { is_field_marshal = yes is_country_leader = no }
+					any_character = { is_hired_as_advisor = yes has_advisor_role = army_chief }
+					any_character = { is_hired_as_advisor = yes has_advisor_role = high_command }
+				}
+			}
+		}
+		text = amaterasu.313.d1
+	}
+	desc = {
+		# trigger
+		text = amaterasu.313.d2
+	}
 	picture = GFX_report_event_irregular_soldiers_japan
 
 	is_triggered_only = yes
+	
+	immediate = {
+		hidden_effect = {
+			FROM = {
+				if = {
+					limit = {
+						any_character = {
+							OR = {
+								AND = { is_field_marshal = yes is_country_leader = no }
+								AND = { is_hired_as_advisor = yes has_advisor_role = army_chief }
+								AND = { is_hired_as_advisor = yes has_advisor_role = high_command }
+							}
+						}
+					}
+					random_character = {
+						limit = {
+							OR = {
+								AND = { is_field_marshal = yes is_country_leader = no }
+								AND = { is_hired_as_advisor = yes has_advisor_role = army_chief }
+								AND = { is_hired_as_advisor = yes has_advisor_role = high_command }
+							}
+						}
+						set_variable = { global.char_amaterasu_313 = THIS }
+					}
+				} else = { clear_variable = global.char_amaterasu_313 }
+			}
+		}
+	}
 	
 	major = yes
 
@@ -1080,7 +1200,7 @@ country_event = { # reset focus tree to restart AI strategy
 					}
 				}
 			}
-			# if SHO is going for early reform/purge, pick strategy AMO_short_prepartion_plan ("War is at Hand!")
+			# if SHO is going for early reform/purge, pick strategy AMO_short_preparation_plan ("War is at Hand!")
 			log = "SHO is going for early reform"
 			if = {
 				limit = { has_country_flag = ai_path_short_preparation }
@@ -1088,7 +1208,7 @@ country_event = { # reset focus tree to restart AI strategy
 			} else = {
 				set_country_flag = ai_path_short_preparation
 				mark_focus_tree_layout_dirty = yes
-				log = "change stratregy to AMO_short_prepartion_plan"
+				log = "change stratregy to AMO_short_preparation_plan"
 			}
 		} else_if = {
 			limit = {
@@ -1108,7 +1228,7 @@ country_event = { # reset focus tree to restart AI strategy
 					1 = {
 						set_country_flag = ai_path_short_preparation
 						mark_focus_tree_layout_dirty = yes
-						log = "change stratregy to AMO_short_prepartion_plan"
+						log = "change stratregy to AMO_short_preparation_plan"
 					}
 				}
 			}
