@@ -1339,6 +1339,7 @@ NGraphics = {
 
 NInterface = {
 	MAX_NO_FACTION_FILTER_BUTTONS = 40,			-- Max number of faction filter buttons that can be generated in diplomacy view.
+	AUTO_DIPLOMACY_RESPONSE_ITEM_ALPHA = 0.3,	-- Display alpha of diplomacy actions in the Automatic Response list
 
 	LOGISTICS_PAST_WEEK = 7,					-- Number of days from the past (including current day) we want logistics data for (Max 30 days)
 
