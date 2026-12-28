@@ -52,5 +52,5 @@ tags={
 	"Technologies"
 }
 picture="Thumbnail.png"
-supported_version="1.16.*"
+supported_version="1.20.*"
 remote_file_id="2826603870"
