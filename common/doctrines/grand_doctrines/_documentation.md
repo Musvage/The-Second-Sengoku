@@ -5,7 +5,7 @@
 ## Script Examples
 
 ```
-mobile_warfare = {
+new_mobile_warfare= {
     folder = land   # Refers to the script name of a folder
     name = GRAND_DOCTRINE_MOBILE_WARFARE   # Loc key
     description = GRAND_DOCTRINE_MOBILE_WARFARE_DESC   # Bindable loc
