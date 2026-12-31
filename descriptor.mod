@@ -39,6 +39,8 @@ replace_path="common/units/names_railway_guns"
 replace_path="common/units/names_ships"
 replace_path="common/factions"
 replace_path="common/rules"
+replace_path="common/raids"
+replace_path="common/collections"
 tags={
 	"Alternative History"
 	"Events"
